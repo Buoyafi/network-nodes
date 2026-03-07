@@ -3,18 +3,25 @@ def maximum_saving(input_network: str) -> int:
     matrix = []
 
     for row in rows:
-        matrix.append(row.split(','))
+        line = []
+        for val in row.split(','):
+            val = val.strip()
+            if val == '-' or val == '':
+                line.append(None)
+            else:
+                line.append(int(val))
+        matrix.append(line)
 
     n = len(matrix)
-    print(n)
+    print(matrix)
 
     total_cost = 0
     edges = []
 
     for i in range(n):
         for j in range(i + 1, n):
-            if matrix[i][j] != '-':
-                weight = int(matrix[i][j])
+            if matrix[i][j] != None:
+                weight = (matrix[i][j])
                 total_cost += weight
                 edges.append((weight, i , j))
 
@@ -22,6 +29,7 @@ def maximum_saving(input_network: str) -> int:
 
     parent = list(range(n))
     rank = [0] * n
+    # print(rank)
 
     def find(x):
         if parent[x] != x:
@@ -35,12 +43,12 @@ def maximum_saving(input_network: str) -> int:
         if root_x == root_y:
             return False
         
-        if rank[root_x] < rank[root_y]:
-            parent[root_x] = root_y
-        else:
-            parent[root_y] = root_x
-            if rank[root_x] == rank[root_y]:
-                rank[root_x] += 1
+        # if rank[root_x] < rank[root_y]:
+        parent[root_x] = root_y
+        # else:
+        #     parent[root_y] = root_x
+        #     if rank[root_x] == rank[root_y]:
+        #         rank[root_x] += 1
 
         return True
     
@@ -51,8 +59,8 @@ def maximum_saving(input_network: str) -> int:
         if union(u, v):
             mst_cost += weight
             edges_used += 1
-            if edges_used == n - 1:
-                break
+            # if edges_used == n - 1:
+            #     break
     
     max_saving = total_cost - mst_cost
     return max_saving

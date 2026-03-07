@@ -6,12 +6,12 @@ def maximum_saving(input_network: str) -> int:
         row = []
         for val in line.split(','):
             val = val.strip()
-            if val == '-' or val == '':
+            if val == '-' or val =='':
                 row.append(None)
             else:
                 row.append(int(val))
         matrix.append(row)
-        # print(matrix)
+        print(matrix)
     n = len(matrix)
 
     # Calculate total cost of the network
@@ -22,7 +22,7 @@ def maximum_saving(input_network: str) -> int:
             if matrix[i][j] is not None:
                 total_cost += matrix[i][j]
                 edges.append((matrix[i][j], i, j))
-                print(edges)
+                # print(edges)
 
 
     # Use Kruskal's algorithm to find minimum spanning tree
@@ -38,10 +38,10 @@ def maximum_saving(input_network: str) -> int:
         return x
 
     def union(x, y):
-        px, py = find(x), find(y)
-        if px == py:
+        rx, ry = find(x), find(y)
+        if rx == ry:
             return False
-        parent[px] = py
+        parent[rx] = ry
         return True
 
     mst_cost = 0
